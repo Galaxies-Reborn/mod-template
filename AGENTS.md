@@ -16,7 +16,7 @@ One repository represents one independently versioned installable package. Keep 
 
 ## Reference installed base content
 
-Ask consumers to install the base kit and build local content from their own retail installation. Reference a base resource by its native virtual name from an authored material or layout. For kits exposing named resources, pin the kit ID and version and use the kit's local composition utility. Store references and recipes in Git. Player-owned textures, rooms, snapshots, generated layouts and content caches remain on each player's machine.
+Set the optional root requires_kit object to the required kit id and exact version. The launcher checks the active kit before creating the mount lock. Ask consumers to install the base kit and build local content from their own retail installation. Reference a base resource by its native virtual name from an authored material or layout. For kits exposing named resources, pin the kit ID and version and use the kit's local composition utility. Store references and recipes in Git. Player-owned textures, rooms, snapshots, generated layouts and content caches remain on each player's machine.
 
 ## Verify a change
 

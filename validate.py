@@ -23,11 +23,14 @@ def require(condition, message):
 def validate():
     data = json.loads((ROOT / "mod.json").read_bytes())
     keys = {"id", "schema", "version", "title", "description", "eras", "categories", "dependencies", "files"}
-    require(set(data) in (keys, keys | {"planets"}) and data["schema"] == 1, "Unsupported manifest")
+    require(keys <= set(data) <= keys | {"planets", "requires_kit"} and data["schema"] == 1, "Unsupported manifest")
     require(SLUG.fullmatch(data["id"]) and data["id"] not in DEVICES and VERSION.fullmatch(data["version"]), "Invalid package identity")
     require(data["title"].strip() and len(data["title"].encode()) <= 120 and len(data["description"].encode()) <= 1200, "Invalid labels")
     require(0 < len(data["eras"]) <= 3 and set(data["eras"]) <= {"pre-cu", "cu", "nge"}, "Invalid eras")
     require(0 < len(data["categories"]) <= 5 and set(data["categories"]) <= {"skin", "animation", "building", "planet", "vehicle"}, "Invalid categories")
+    if "requires_kit" in data:
+        kit = data["requires_kit"]
+        require(set(kit) == {"id", "version"} and SLUG.fullmatch(kit["id"]) and VERSION.fullmatch(kit["version"]), "Invalid base kit dependency")
     deps = set()
     for dep in data["dependencies"]:
         require(set(dep) == {"id", "version"} and SLUG.fullmatch(dep["id"]) and VERSION.fullmatch(dep["version"]) and dep["id"] not in deps | {data["id"]}, "Invalid dependency")
