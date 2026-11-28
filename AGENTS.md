@@ -14,6 +14,28 @@ One repository represents one independently versioned installable package. Keep 
 - Use a maximum of 1,024 resources, 32 MiB per file and 512 MiB per package. Symlinks, junctions, submodules, Git LFS pointer files and executable installation hooks are unsuitable payloads.
 - A custom pre-CU planet needs its own ID, title, three-axis spawn and heading in radians, plus matching terrain and snapshot entries. Keep its ID distinct from the ten stock scenes. Test arrival and traversal in the client.
 
+## Settings
+
+A mod may declare up to 16 `options` the player changes from its gear in the launcher, once the mod is on. Each option is `{"id", "title", "description"?, "kind": "toggle" | "choice", "default", "choices"?: [{"id", "title"}]}`: a toggle defaults to `true` or `false`, a choice to one of its 2 to 16 choice IDs. The chosen values, or the defaults, reach the client in the session file's `options` object (`{mod id: {option id: value}}`).
+
+## Modules
+
+A module adds an entry to the launcher's Star Wars Galaxies menu that starts a mode of the client. The launcher shows the entry only while the module is installed and switched on. Set `"kind": "module"` and a root `module` object:
+
+```json
+"module": {
+  "launch": "frontier_city",
+  "menu": { "name": "CITY PLANNER", "state": "City builder", "color": "#ffba72" },
+  "panel": { "kicker": "CITY BUILDER · BEVY CLIENT", "pitch": "One or two sentences for the panel." },
+  "footage": ["launcher/roads.mp4"]
+}
+```
+
+- `launch` names a client mode the launcher knows how to start. Today that is `frontier_city`. A module naming another mode needs a newer launcher, which says so when it is installed.
+- `menu` is the menu entry: its name (up to 40 bytes), the line under it (up to 40 bytes) and the sigil colour. `panel` is the kicker above the panel title and the pitch under it.
+- `footage` lists panel videos under `files/launcher/`, which only a module may use. Each one is H.264 MP4 without audio, about 1772 × 524 (the panel is roughly 3.4:1). It can have a poster JPEG of the same name, which is declared in `files` like any resource. The launcher plays them in a shuffled order. Nothing under `launcher/` is mounted into the client.
+- A module contains no executables. The mode's code ships with the client; the module is what offers it to the player.
+
 ## Reference installed base content
 
 Set the optional root requires_kit object to the required kit id and exact version. The launcher checks the active kit before creating the mount lock. Ask consumers to install the base kit and build local content from their own retail installation. Reference a base resource by its native virtual name from an authored material or layout. For kits exposing named resources, pin the kit ID and version and use the kit's local composition utility. Store references and recipes in Git. Player-owned textures, rooms, snapshots, generated layouts and content caches remain on each player's machine.
