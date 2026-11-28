@@ -1,0 +1,13 @@
+{
+  "mods": [
+    {
+      "id": "reborn-example-swatch",
+      "title": "Example material swatch",
+      "version": "1.0.0",
+      "kind": "addon",
+      "repository": "https://github.com/Galaxies-Reborn/mod-template.git",
+      "revision": "0f780ad806de7fd9efd0edc4302decde9da25f08"
+    }
+  ],
+  "schema": 1
+}
