@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "reborn-example-swatch",
+  "title": "Example material swatch",
+  "version": "1.0.0",
+  "description": "Original two-color texture for authoring and installation checks.",
+  "eras": [
+    "pre-cu",
+    "cu",
+    "nge"
+  ],
+  "categories": [
+    "skin"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "bytes": 30,
+      "path": "texture/reborn_example.tga",
+      "sha256": "e51c235840a2d179a2dc00d4b6187a385f700e37e7f9743f7199111553c2196c"
+    }
+  ]
+}
