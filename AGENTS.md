@@ -20,7 +20,7 @@ A mod may declare up to 16 `options` the player changes from its gear in the lau
 
 ## Modules
 
-A module adds an entry to the launcher's Star Wars Galaxies menu that starts a mode of the client. The launcher shows the entry only while the module is installed and switched on. Set `"kind": "module"` and a root `module` object:
+A module adds an entry to the launcher's Galaxies Reborn menu that starts a mode of the client. The launcher shows the entry only while the module is installed and switched on. Set `"kind": "module"` and a root `module` object:
 
 ```json
 "module": {
